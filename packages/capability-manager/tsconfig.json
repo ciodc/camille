@@ -1,0 +1,27 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "composite": true
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/**/*.test.ts"],
+  "references": [
+    {
+      "path": "../bridge-core"
+    },
+    {
+      "path": "../event-bus"
+    },
+    {
+      "path": "../platform-services"
+    },
+    {
+      "path": "../policy-engine"
+    },
+    {
+      "path": "../state-bridge"
+    }
+  ]
+}

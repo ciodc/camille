@@ -1,0 +1,6 @@
+{
+  "applications": [
+    { "id": "framework-demo-users", "enabled": true, "manifest": "/manifests/users.json" },
+    { "id": "framework-demo-operations", "enabled": true, "manifest": "/manifests/operations.json" }
+  ]
+}

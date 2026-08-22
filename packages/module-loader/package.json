@@ -1,0 +1,45 @@
+{
+  "name": "@camille/module-loader",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./integrated-loader": {
+      "types": "./dist/integrated-loader.d.ts",
+      "import": "./dist/integrated-loader.js"
+    },
+    "./platform-runtime": {
+      "types": "./dist/platform-runtime.d.ts",
+      "import": "./dist/platform-runtime.js"
+    },
+    "./control-plane": {
+      "types": "./dist/control-plane.d.ts",
+      "import": "./dist/control-plane.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc --build",
+    "dev": "tsc --build --watch --preserveWatchOutput",
+    "test": "vitest run",
+    "typecheck": "tsc --build"
+  },
+  "dependencies": {
+    "@camille/bridge-core": "workspace:*",
+    "@camille/schema-core": "workspace:*",
+    "es-module-lexer": "^2.3.1",
+    "es-module-shims": "2.8.4"
+  },
+  "devDependencies": {
+    "happy-dom": "^20.11.2",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.10"
+  }
+}

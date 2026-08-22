@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "framework-demo-schema-page",
+  "version": "1.0.0",
+  "name": "Declarative Operations Overview",
+  "routes": [
+    {
+      "path": "/overview",
+      "title": "Declarative overview",
+      "root": {
+        "type": "pro-page",
+        "children": [
+          { "type": "pro-metric", "props": { "label": "Healthy services", "value": 98.7, "suffix": "%", "tone": "success" } },
+          { "type": "pro-metric", "props": { "label": "Open incidents", "value": 3, "tone": "error" } },
+          {
+            "type": "pro-table",
+            "props": {
+              "title": "Recent incidents",
+              "columns": [
+                { "title": "Incident", "dataIndex": "id" },
+                { "title": "Service", "dataIndex": "service" },
+                { "title": "Status", "dataIndex": "status" }
+              ],
+              "rows": [
+                { "id": "INC-1042", "service": "Payments", "status": "Investigating" },
+                { "id": "INC-1043", "service": "Users", "status": "Mitigated" }
+              ]
+            }
+          },
+          {
+            "type": "pro-service-status",
+            "props": {
+              "title": "Service status",
+              "services": [
+                { "name": "Users API", "status": "Healthy" },
+                { "name": "Payments API", "status": "Degraded" }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "files": [],
+  "references": [
+    {
+      "path": "packages/bridge-core"
+    },
+    {
+      "path": "packages/capability-manager"
+    },
+    {
+      "path": "packages/component-registry"
+    },
+    {
+      "path": "packages/contracts"
+    },
+    {
+      "path": "packages/data-engine"
+    },
+    {
+      "path": "packages/dev-tools"
+    },
+    {
+      "path": "packages/event-bus"
+    },
+    {
+      "path": "packages/host-config"
+    },
+    {
+      "path": "packages/microapp-router"
+    },
+    {
+      "path": "packages/microapp-runtime"
+    },
+    {
+      "path": "packages/microapp-runtime-vue"
+    },
+    {
+      "path": "packages/module-loader"
+    },
+    {
+      "path": "packages/observability"
+    },
+    {
+      "path": "packages/permission-engine"
+    },
+    {
+      "path": "packages/platform-services"
+    },
+    {
+      "path": "packages/policy-engine"
+    },
+    {
+      "path": "packages/runtime"
+    },
+    {
+      "path": "packages/sandbox-runtime"
+    },
+    {
+      "path": "packages/schema-cli"
+    },
+    {
+      "path": "packages/schema-core"
+    },
+    {
+      "path": "packages/schema-page"
+    },
+    {
+      "path": "packages/schema-page-react"
+    },
+    {
+      "path": "packages/schema-page-vue"
+    },
+    {
+      "path": "packages/shadow-host"
+    },
+    {
+      "path": "packages/state-bridge"
+    }
+  ]
+}

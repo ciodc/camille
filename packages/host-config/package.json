@@ -1,0 +1,38 @@
+{
+  "name": "@camille/host-config",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc --build",
+    "dev": "tsc --build --watch --preserveWatchOutput",
+    "test": "vitest run",
+    "typecheck": "tsc --build"
+  },
+  "dependencies": {
+    "@camille/bridge-core": "workspace:*",
+    "@camille/capability-manager": "workspace:*",
+    "@camille/event-bus": "workspace:*",
+    "@camille/module-loader": "workspace:*",
+    "@camille/permission-engine": "workspace:*",
+    "@camille/platform-services": "workspace:*",
+    "@camille/runtime": "workspace:*",
+    "@camille/sandbox-runtime": "workspace:*",
+    "@camille/schema-core": "workspace:*",
+    "@camille/state-bridge": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.10"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config@3.0.0/schema.json",
+  "changelog": "@changesets/cli/changelog",
+  "commit": false,
+  "fixed": [],
+  "linked": [],
+  "access": "restricted",
+  "baseBranch": "main",
+  "updateInternalDependencies": "patch",
+  "ignore": ["@camille/master", "@camille/react-demo", "@camille/vue-demo", "@camille/framework-demo", "@camille/framework-demo-react-subapp", "@camille/framework-demo-vue-subapp"]
+}

@@ -1,0 +1,36 @@
+{
+  "name": "@camille/microapp-runtime-vue",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc --build",
+    "dev": "tsc --build --watch --preserveWatchOutput",
+    "test": "vitest run",
+    "typecheck": "tsc --build"
+  },
+  "dependencies": {
+    "@camille/component-registry": "workspace:*",
+    "@camille/schema-core": "workspace:*",
+    "vue": "^3.5.39"
+  },
+  "devDependencies": {
+    "@vue/server-renderer": "^3.5.39",
+    "happy-dom": "^20.11.2",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.10"
+  },
+  "peerDependencies": {
+    "vue": ">=3.4.0 <4"
+  }
+}

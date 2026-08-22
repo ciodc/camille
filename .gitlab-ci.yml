@@ -1,0 +1,23 @@
+include:
+  - template: Security/SAST.gitlab-ci.yml
+  - template: Security/Secret-Detection.gitlab-ci.yml
+  - template: Security/Dependency-Scanning.gitlab-ci.yml
+  - local: .gitlab/ci/quality.yml
+  - local: .gitlab/ci/release.yml
+  - local: .gitlab/ci/deploy.yml
+
+stages: [validate, test, build, security, publish, deploy]
+
+default:
+  image: node:22-bookworm-slim
+  before_script:
+    - corepack enable
+    - corepack prepare pnpm@9.15.9 --activate
+    - pnpm install --frozen-lockfile
+  cache:
+    key:
+      files: [pnpm-lock.yaml]
+    paths: [.pnpm-store]
+
+variables:
+  PNPM_STORE_DIR: .pnpm-store

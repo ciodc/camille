@@ -1,0 +1,28 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", ":semanticCommits"],
+  "timezone": "Etc/UTC",
+  "schedule": ["before 5am on monday"],
+  "prConcurrentLimit": 5,
+  "packageRules": [
+    {
+      "description": "Security-relevant runtime dependencies are reviewed individually.",
+      "matchPackageNames": ["ajv"],
+      "automerge": false,
+      "addLabels": ["security-review"]
+    },
+    {
+      "description": "Group development tooling into one request.",
+      "matchDepTypes": ["devDependencies"],
+      "groupName": "dev tooling",
+      "automerge": false
+    },
+    {
+      "description": "Pin the toolchain deliberately.",
+      "matchPackageNames": ["node", "pnpm", "typescript"],
+      "enabled": false
+    }
+  ],
+  "vulnerabilityAlerts": { "labels": ["security"], "schedule": ["at any time"] },
+  "lockFileMaintenance": { "enabled": true, "schedule": ["before 5am on the first day of the month"] }
+}

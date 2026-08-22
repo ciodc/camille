@@ -1,0 +1,32 @@
+{
+  "host": {
+    "id": "framework-demo",
+    "port": 4175,
+    "startScript": "dev",
+    "source": "apps/framework-demo",
+    "publicDirectory": "public",
+    "environment": {
+      "VITE_CAMILLE_CATALOG_URL": "${CAMILLE_CATALOG_URL}",
+      "VITE_CAMILLE_DEVELOPMENT": "${CAMILLE_DEVELOPMENT}",
+      "VITE_CAMILLE_REMOTE_ORIGINS": "${CAMILLE_REMOTE_ORIGINS}"
+    }
+  },
+  "catalogPath": "/camille-dev-catalog.json",
+  "applications": [
+    {
+      "id": "framework-demo-users",
+      "source": "apps/framework-demo-react-subapp",
+      "buildScript": "build",
+      "serveScript": "serve:camille",
+      "reactRefresh": true,
+      "environment": { "VITE_CAMILLE_DEV_PORT": "${CAMILLE_DEV_PORT}", "VITE_CAMILLE_REACT_REFRESH": "${CAMILLE_REACT_REFRESH}" }
+    },
+    {
+      "id": "framework-demo-operations",
+      "source": "apps/framework-demo-vue-subapp",
+      "buildScript": "build",
+      "serveScript": "serve:camille",
+      "environment": { "VITE_CAMILLE_DEV_PORT": "${CAMILLE_DEV_PORT}" }
+    }
+  ]
+}

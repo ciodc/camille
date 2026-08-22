@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "user-center",
+  "version": "1.0.0",
+  "name": "User Center",
+  "routes": [
+    {
+      "path": "/users",
+      "title": "Users",
+      "requiredPermissions": ["user.read"],
+      "root": {
+        "type": "stack",
+        "children": [
+          {
+            "type": "heading",
+            "props": {
+              "level": 1,
+              "text": "Users"
+            },
+            "id": "heading"
+          },
+          {
+            "type": "data-table",
+            "dataSource": {
+              "name": "user.list",
+              "params": {
+                "status": "open"
+              }
+            },
+            "props": {
+              "columns": ["id", "status", "total"]
+            },
+            "id": "data-table"
+          },
+          {
+            "type": "button",
+            "permission": "user.create",
+            "props": {
+              "label": "Create user",
+              "action": "user.create"
+            },
+            "id": "button"
+          }
+        ],
+        "id": "stack"
+      },
+      "titleKey": "user-center.routes.users.title"
+    }
+  ]
+}

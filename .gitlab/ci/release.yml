@@ -1,0 +1,14 @@
+publish-packages:
+  stage: publish
+  needs: [build-packages]
+  script:
+    - node scripts/validate-release-env.mjs package
+    - pnpm changeset version
+    - printf "@camille:registry=%s/api/v4/projects/%s/packages/npm/\n//%s/api/v4/projects/%s/packages/npm/:_authToken=%s\n" "$CI_API_V4_URL" "$CI_PROJECT_ID" "${CI_API_V4_URL#https://}" "$CI_PROJECT_ID" "$CI_JOB_TOKEN" > .npmrc
+    - pnpm -r --filter './packages/*' publish --no-git-checks --provenance
+  id_tokens:
+    SIGSTORE_ID_TOKEN:
+      aud: sigstore
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/'
+      when: manual

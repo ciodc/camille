@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+.pnpm-store/
+.worktrees/
+*.tsbuildinfo
+test-results/
+playwright-report/
+release/
+sbom.cdx.json
+.env*
+!.env.example
+.camille

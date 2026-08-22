@@ -1,0 +1,30 @@
+{
+  "name": "@camille/vue-demo",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    "./subapp": "./src/subapp.ts",
+    "./integrated": "./src/integrated.ts"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc -b && vite build",
+    "typecheck": "vue-tsc -b --pretty false"
+  },
+  "dependencies": {
+    "@camille/bridge-core": "workspace:*",
+    "@camille/data-engine": "workspace:*",
+    "@camille/microapp-router": "workspace:*",
+    "@camille/permission-engine": "workspace:*",
+    "@camille/schema-page-vue": "workspace:*",
+    "element-plus": "^2.14.3",
+    "vue": "^3.5.39"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.8",
+    "typescript": "^5.9.3",
+    "vite": "^8.1.4",
+    "vue-tsc": "^3.3.7"
+  }
+}

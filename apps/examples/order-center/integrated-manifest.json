@@ -1,0 +1,18 @@
+{
+  "manifestVersion": "1.0.0",
+  "id": "user-center",
+  "version": "1.0.0",
+  "runtimeRange": ">=1.0.0 <2.0.0",
+  "framework": "react",
+  "entry": "@camille/react-demo/integrated",
+  "routes": [{ "path": "/react/users", "title": "Users", "permission": "user.read" }],
+  "capabilities": [
+    { "name": "navigation", "version": "1.0" },
+    { "name": "events.publish", "version": "1.0" },
+    { "name": "state.write", "version": "1.0" }
+  ],
+  "events": { "publish": [{ "topic": "user.selected", "version": "1.0", "payloadSchema": { "type": "object", "required": ["id"] } }] },
+  "state": { "write": ["users"] },
+  "permissions": ["user.read"],
+  "cachePolicy": "retain"
+}

@@ -1,0 +1,20 @@
+# The TypeScript sources use a deliberate dense single-line style for contract declarations
+# (documented in CONTRIBUTING.md) that Prettier cannot express. Correctness linting is oxlint's
+# job; Prettier owns structured data and prose, where there is no house style to fight.
+*.ts
+*.tsx
+*.js
+*.jsx
+*.mjs
+*.cjs
+*.vue
+
+dist
+node_modules
+coverage
+playwright-report
+test-results
+pnpm-lock.yaml
+sbom.cdx.json
+.changeset
+packages/schema-core/src/generated

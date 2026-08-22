@@ -1,0 +1,64 @@
+{
+  "manifestVersion": "1.0.0",
+  "id": "framework-demo-operations",
+  "version": "1.0.0",
+  "runtimeRange": ">=1.0.0 <2.0.0",
+  "framework": "vue",
+  "entry": "@camille/framework-demo-operations/integrated",
+  "routes": [
+    {
+      "path": "/demo/operations",
+      "title": "Operations"
+    }
+  ],
+  "capabilities": [
+    {
+      "name": "navigation",
+      "version": "1.0"
+    },
+    {
+      "name": "events.subscribe",
+      "version": "1.0"
+    },
+    {
+      "name": "state.read",
+      "version": "1.0"
+    },
+    {
+      "name": "notification",
+      "version": "1.0"
+    },
+    {
+      "name": "telemetry.emit",
+      "version": "1.0"
+    },
+    {
+      "name": "route.read",
+      "version": "1.0"
+    }
+  ],
+  "events": {
+    "subscribe": [
+      {
+        "topic": "demo.user.selected",
+        "version": "1.0",
+        "payloadSchema": {
+          "type": "object",
+          "required": ["userId"],
+          "properties": {
+            "userId": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "state": {
+    "read": ["demo"]
+  },
+  "isolation": {
+    "mode": "shadow-dom"
+  },
+  "cachePolicy": "retain-runtime"
+}

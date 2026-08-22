@@ -1,0 +1,6 @@
+{
+  "assetOrigin": "https://assets.example.test/camille",
+  "catalogOutputDirectory": "dist/framework-demo-catalog",
+  "remoteBuildScript": "build",
+  "host": { "id": "framework-demo", "buildScript": "build" }
+}

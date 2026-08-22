@@ -1,0 +1,41 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "src",
+    "composite": true
+  },
+  "include": ["src"],
+  "references": [
+    {
+      "path": "../bridge-core"
+    },
+    {
+      "path": "../capability-manager"
+    },
+    {
+      "path": "../event-bus"
+    },
+    {
+      "path": "../module-loader"
+    },
+    {
+      "path": "../permission-engine"
+    },
+    {
+      "path": "../platform-services"
+    },
+    {
+      "path": "../runtime"
+    },
+    {
+      "path": "../sandbox-runtime"
+    },
+    {
+      "path": "../schema-core"
+    },
+    {
+      "path": "../state-bridge"
+    }
+  ]
+}

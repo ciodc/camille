@@ -1,0 +1,25 @@
+{
+  "catalogVersion": "1.0.0",
+  "applications": [
+    {
+      "id": "framework-demo-users",
+      "source": "apps/framework-demo-react-subapp",
+      "enabled": true,
+      "routePrefix": "/demo/users",
+      "remoteName": "frameworkDemoUsers",
+      "artifactName": "framework-demo-users",
+      "isolation": "shadow-dom",
+      "cachePolicy": "retain-runtime"
+    },
+    {
+      "id": "framework-demo-operations",
+      "source": "apps/framework-demo-vue-subapp",
+      "enabled": true,
+      "routePrefix": "/demo/operations",
+      "remoteName": "frameworkDemoOperations",
+      "artifactName": "framework-demo-operations",
+      "isolation": "shadow-dom",
+      "cachePolicy": "retain-runtime"
+    }
+  ]
+}

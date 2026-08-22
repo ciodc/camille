@@ -1,0 +1,22 @@
+{
+  "version": "1.0.0",
+  "appId": "user-center",
+  "items": [
+    {
+      "path": "/microapps/user-center/users",
+      "name": "Users",
+      "icon": "table",
+      "permission": "user.read"
+    },
+    {
+      "href": "http://localhost:4173/microapps/user-center/users",
+      "name": "React project",
+      "icon": "react"
+    },
+    {
+      "href": "http://localhost:4174/microapps/user-center/users",
+      "name": "Vue project",
+      "icon": "vue"
+    }
+  ]
+}

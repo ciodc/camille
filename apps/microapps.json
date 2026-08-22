@@ -1,0 +1,13 @@
+[
+  {
+    "appId": "user-center",
+    "mountPath": "/microapps/user-center",
+    "schemaUrl": "/user-center/schema.json",
+    "menuUrl": "/user-center/menu.json"
+  },
+  {
+    "appId": "operations-dashboard",
+    "mountPath": "/microapps/operations-dashboard",
+    "schemaUrl": "/operations-dashboard/schema.json"
+  }
+]

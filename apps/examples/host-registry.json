@@ -1,0 +1,6 @@
+{
+  "$comment": "Symbols the schema hosts actually register. Kept beside the schemas that are linked against it; emit this from the host's ComponentRegistry and DataSourceRegistry once the host owns a build step.",
+  "components": ["stack", "heading", "data-table", "button", "grid", "metric", "chart"],
+  "dataSources": ["user.list", "operations.summary", "operations.latency"],
+  "permissions": ["user.read", "user.create", "operations.read"]
+}

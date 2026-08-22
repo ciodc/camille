@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <!--
+      frame-ancestors is deliberately absent: browsers ignore it when the policy arrives in a
+      <meta> element, so listing it here would look like clickjacking protection that does not
+      exist. The deploying host must send it as a Content-Security-Policy HTTP header, alongside
+      the directives below. See SECURITY.md.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; img-src 'self' data:; font-src 'self' data:; object-src 'none'; base-uri 'self'"
+    />
+    <title>Camille Master</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

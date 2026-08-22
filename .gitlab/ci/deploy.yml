@@ -1,0 +1,46 @@
+review-environment:
+  stage: deploy
+  needs: [build-packages]
+  script:
+    - node scripts/validate-release-env.mjs deploy
+    - sh -lc "$REVIEW_DEPLOY_COMMAND"
+  environment:
+    name: review/$CI_COMMIT_REF_SLUG
+    url: $REVIEW_BASE_URL/$CI_COMMIT_REF_SLUG
+    on_stop: stop-review
+  rules: [{ if: "$CI_MERGE_REQUEST_ID" }]
+
+stop-review:
+  stage: deploy
+  script: ['test -n "$REVIEW_STOP_COMMAND" && sh -lc "$REVIEW_STOP_COMMAND" || true']
+  environment: { name: "review/$CI_COMMIT_REF_SLUG", action: stop }
+  rules: [{ if: "$CI_MERGE_REQUEST_ID", when: manual }]
+
+publish-schemas:
+  stage: publish
+  script:
+    - node scripts/validate-release-env.mjs schema
+    - RELEASE_MUTATION=true node scripts/publish-schemas.mjs
+    - sh -lc "$SCHEMA_PUBLISH_COMMAND"
+  artifacts: { paths: [release/schema-artifacts.json] }
+  rules: [{ if: '$CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/' }]
+
+# A schema publish changes what users see, faster than code can, so it is a deploy and carries a
+# deploy's approval. Manual, restricted to the production environment, and unreachable unless the
+# validate and test stages passed — meaning the schemas were linked against the host registry and
+# rendered headlessly first.
+promote-production:
+  stage: deploy
+  script:
+    - RELEASE_MUTATION=true node scripts/promote-schemas.mjs
+    - sh -lc "$SCHEMA_PROMOTE_COMMAND"
+  environment: { name: production, url: "$SCHEMA_CDN_BASE_URL" }
+  rules: [{ if: '$CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/', when: manual }]
+
+rollback-production:
+  stage: deploy
+  script:
+    - RELEASE_MUTATION=true node scripts/rollback-schemas.mjs
+    - sh -lc "$SCHEMA_ROLLBACK_COMMAND"
+  environment: { name: production, action: access }
+  rules: [{ if: "$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH", when: manual }]

@@ -1,0 +1,101 @@
+schema-validation:
+  stage: validate
+  script:
+    - pnpm --filter @camille/schema-core build
+    # Generated validators must match the schema source, or the browser enforces stale rules.
+    - pnpm check:validators
+    # Shape, structural bounds, and symbol resolution against the host registry.
+    - pnpm validate:schemas
+  rules:
+    - changes: ["apps/examples/**/*", "packages/schema-core/**/*", "packages/schema-cli/**/*"]
+
+schema-render:
+  stage: validate
+  # Validation proves the document is well formed and linking proves its symbols resolve.
+  # Neither proves the tree renders; this does. Builds its own inputs rather than depending on a
+  # job in a later stage, which GitLab refuses.
+  script:
+    - pnpm build:packages
+    - pnpm render:schemas
+
+typecheck:
+  stage: validate
+  script: ["pnpm typecheck"]
+
+lint:
+  stage: validate
+  script: ["pnpm lint", "pnpm format:check"]
+
+unit-tests:
+  stage: test
+  needs: [typecheck]
+  script: ["pnpm test"]
+
+coverage:
+  stage: test
+  needs: [typecheck]
+  script: ["pnpm coverage"]
+  coverage: '/^Lines\s*:\s*(\d+\.?\d*)%/'
+  artifacts:
+    when: always
+    expire_in: 1 week
+    paths: [coverage]
+    reports:
+      coverage_report: { coverage_format: cobertura, path: coverage/cobertura-coverage.xml }
+
+build-packages:
+  stage: build
+  needs: [unit-tests]
+  script: ["pnpm build"]
+  artifacts:
+    paths: ["packages/*/dist"]
+    expire_in: 1 week
+
+contract-and-boundary-checks:
+  stage: validate
+  script:
+    - pnpm validate:contracts
+    - pnpm check:platform-globals
+    - pnpm check:test-names
+
+bundle-budgets:
+  stage: build
+  needs: [build-packages]
+  script: ["pnpm check:bundles"]
+
+dependency-audit:
+  stage: security
+  script: ["pnpm audit --prod --audit-level high"]
+  allow_failure: false
+
+changeset-present:
+  stage: validate
+  script:
+    - |
+      changed=$(git diff --name-only "origin/$CI_DEFAULT_BRANCH...HEAD" | grep -E '^packages/' || true)
+      if [ -n "$changed" ]; then
+        # Only a changeset added by *this* branch counts; one left pending on main would otherwise
+        # let every later package change ship without release metadata.
+        added=$(git diff --name-only --diff-filter=A "origin/$CI_DEFAULT_BRANCH...HEAD" \
+          | grep -E '^\.changeset/.*\.md$' | grep -v README || true)
+        if [ -z "$added" ]; then
+          echo "Changed a published package without adding a changeset. Run: pnpm changeset"
+          exit 1
+        fi
+      fi
+  rules: [{ if: "$CI_MERGE_REQUEST_ID" }]
+
+license-policy:
+  stage: security
+  script: ["pnpm check:licenses"]
+
+sbom:
+  stage: security
+  script: ["pnpm generate:sbom"]
+  artifacts: { paths: [sbom.cdx.json], expire_in: 1 month }
+
+browser-e2e:
+  stage: test
+  needs: [unit-tests]
+  script: ["pnpm exec playwright install --with-deps chromium", "pnpm test:e2e"]
+  artifacts: { when: always, paths: [playwright-report, test-results], expire_in: 1 week }

@@ -1,0 +1,18 @@
+{
+  "manifestVersion": "1.0.0",
+  "id": "operations-dashboard",
+  "version": "1.0.0",
+  "runtimeRange": ">=1.0.0 <2.0.0",
+  "framework": "vue",
+  "entry": "@camille/vue-demo/integrated",
+  "routes": [{ "path": "/vue/users", "title": "Analytics", "permission": "operations.read" }],
+  "capabilities": [
+    { "name": "navigation", "version": "1.0" },
+    { "name": "events.subscribe", "version": "1.0" },
+    { "name": "state.read", "version": "1.0" }
+  ],
+  "events": { "subscribe": [{ "topic": "user.selected", "version": "1.0", "payloadSchema": { "type": "object", "required": ["id"] } }] },
+  "state": { "read": ["users"] },
+  "permissions": ["operations.read"],
+  "cachePolicy": "unmount"
+}

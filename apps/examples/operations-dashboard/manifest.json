@@ -1,0 +1,6 @@
+{
+  "id": "operations-dashboard",
+  "version": "1.0.0",
+  "schema": "./schema.json",
+  "permissions": ["operations.read"]
+}

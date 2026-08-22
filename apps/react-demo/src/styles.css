@@ -1,0 +1,37 @@
+:root {
+  font-family: Inter, system-ui, sans-serif;
+  color: #18212f;
+  background: #eef3f8;
+}
+body {
+  margin: 0;
+}
+.content {
+  min-height: calc(100vh - 56px);
+}
+.ant-pro-page-container {
+  padding-block: 12px;
+}
+h1 {
+  margin-top: 0;
+}
+
+.schema-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.schema-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 96px;
+}
+
+.schema-chart-bar {
+  flex: 1;
+  min-height: 4px;
+  background: #315bea;
+  buser-radius: 2px 2px 0 0;
+}

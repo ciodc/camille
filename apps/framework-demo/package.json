@@ -1,0 +1,30 @@
+{
+  "name": "@camille/framework-demo",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4175",
+    "build": "tsc -b && vite build",
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc -b --pretty false"
+  },
+  "dependencies": {
+    "@ant-design/pro-components": "^2.8.10",
+    "@camille/framework-demo-users": "workspace:*",
+    "@camille/framework-demo-operations": "workspace:*",
+    "@camille/host-config": "workspace:*",
+    "@camille/schema-page-react": "workspace:*",
+    "antd": "^5.29.3",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.3",
+    "typescript": "^5.9.3",
+    "vite": "^8.1.4",
+    "vitest": "^4.1.10"
+  }
+}

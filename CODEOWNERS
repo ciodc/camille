@@ -1,0 +1,16 @@
+# Default owners for everything not matched below.
+*                               @camille/maintainers
+
+# Trust-boundary code. Changes here need a security-aware review.
+/packages/module-loader/        @camille/maintainers @camille/security
+/packages/policy-engine/        @camille/maintainers @camille/security
+/packages/permission-engine/    @camille/maintainers @camille/security
+/packages/capability-manager/   @camille/maintainers @camille/security
+/packages/sandbox-runtime/      @camille/maintainers @camille/security
+/packages/schema-core/          @camille/maintainers @camille/security
+
+# Pipeline, release and supply chain.
+/.gitlab/                       @camille/maintainers @camille/release
+/.gitlab-ci.yml                 @camille/maintainers @camille/release
+/scripts/                       @camille/maintainers @camille/release
+/SECURITY.md                    @camille/security

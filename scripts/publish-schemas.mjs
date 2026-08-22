@@ -1,0 +1,5 @@
+import { readdir, readFile, writeFile, mkdir } from "node:fs/promises"; import { resolve } from "node:path"; import { createHash } from "node:crypto";
+const dryRun = process.argv.includes("--dry-run") || process.env.RELEASE_MUTATION !== "true"; const source = resolve("apps/examples"); const artifacts = [];
+for (const entry of (await readdir(source, { withFileTypes: true })).filter((item) => item.isDirectory())) for (const name of ["schema.json", "integrated-manifest.json"]) { const data = await readFile(resolve(source, entry.name, name)); artifacts.push({ appId: entry.name, file: name, sha256: createHash("sha256").update(data).digest("hex"), bytes: data.byteLength }); }
+await mkdir("release", { recursive: true }); await writeFile("release/schema-artifacts.json", JSON.stringify({ commit: process.env.CI_COMMIT_SHA ?? "local", artifacts }, null, 2));
+if (dryRun) console.log(`DRY RUN: prepared ${artifacts.length} schema artifacts`); else { if (!process.env.SCHEMA_PUBLISH_COMMAND) throw new Error("SCHEMA_PUBLISH_COMMAND is required when RELEASE_MUTATION=true"); console.log("Artifact manifest prepared; GitLab executes the protected publish command separately."); }

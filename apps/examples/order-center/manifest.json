@@ -1,0 +1,6 @@
+{
+  "id": "user-center",
+  "version": "1.0.0",
+  "schema": "./schema.json",
+  "permissions": ["user.read", "user.create"]
+}

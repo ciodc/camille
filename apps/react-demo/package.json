@@ -1,0 +1,35 @@
+{
+  "name": "@camille/react-demo",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    "./subapp": "./src/subapp.tsx",
+    "./integrated": "./src/integrated.tsx"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc -b --pretty false"
+  },
+  "dependencies": {
+    "@ant-design/cssinjs": "^1.24.0",
+    "@ant-design/icons": "^6.3.2",
+    "@ant-design/pro-components": "^2.8.10",
+    "@camille/bridge-core": "workspace:*",
+    "@camille/data-engine": "workspace:*",
+    "@camille/microapp-router": "workspace:*",
+    "@camille/permission-engine": "workspace:*",
+    "@camille/schema-page-react": "workspace:*",
+    "antd": "^5.29.3",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.3",
+    "typescript": "^5.9.3",
+    "vite": "^8.1.4"
+  }
+}

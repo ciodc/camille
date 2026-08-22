@@ -1,0 +1,2 @@
+const release = process.env.SCHEMA_ROLLBACK_RELEASE; const environment = process.env.SCHEMA_ROLLBACK_ENV; const dryRun = process.argv.includes("--dry-run") || process.env.RELEASE_MUTATION !== "true";
+if (!release || !environment) { console.error("SCHEMA_ROLLBACK_RELEASE and SCHEMA_ROLLBACK_ENV are required"); process.exitCode = 1; } else console.log(`${dryRun ? "DRY RUN: " : ""}point ${environment} at immutable schema release ${release}`);

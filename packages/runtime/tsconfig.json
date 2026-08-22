@@ -1,0 +1,26 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "src",
+    "composite": true
+  },
+  "include": ["src"],
+  "references": [
+    {
+      "path": "../bridge-core"
+    },
+    {
+      "path": "../contracts"
+    },
+    {
+      "path": "../permission-engine"
+    },
+    {
+      "path": "../sandbox-runtime"
+    },
+    {
+      "path": "../schema-core"
+    }
+  ]
+}

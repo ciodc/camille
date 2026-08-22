@@ -1,0 +1,42 @@
+{
+  "name": "@camille/master",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "test": "vitest run",
+    "typecheck": "tsc -b --pretty false"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^6.3.2",
+    "@ant-design/pro-components": "^2.8.10",
+    "@camille/bridge-core": "workspace:*",
+    "@camille/capability-manager": "workspace:*",
+    "@camille/event-bus": "workspace:*",
+    "@camille/module-loader": "workspace:*",
+    "@camille/observability": "workspace:*",
+    "@camille/permission-engine": "workspace:*",
+    "@camille/platform-services": "workspace:*",
+    "@camille/policy-engine": "workspace:*",
+    "@camille/react-demo": "workspace:*",
+    "@camille/runtime": "workspace:*",
+    "@camille/sandbox-runtime": "workspace:*",
+    "@camille/schema-core": "workspace:*",
+    "@camille/state-bridge": "workspace:*",
+    "@camille/vue-demo": "workspace:*",
+    "antd": "^5.29.3",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "vue": "^3.5.39"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.3",
+    "typescript": "^5.9.3",
+    "vite": "^8.1.4",
+    "vitest": "^4.1.10"
+  }
+}

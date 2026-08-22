@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "operations-dashboard",
+  "version": "1.0.0",
+  "name": "Operations Dashboard",
+  "routes": [
+    {
+      "path": "/operations",
+      "title": "Operations",
+      "root": {
+        "type": "grid",
+        "children": [
+          {
+            "type": "metric",
+            "dataSource": {
+              "name": "operations.summary"
+            },
+            "props": {
+              "label": "Healthy services"
+            },
+            "id": "metric"
+          },
+          {
+            "type": "chart",
+            "dataSource": {
+              "name": "operations.latency"
+            },
+            "props": {
+              "kind": "line"
+            },
+            "id": "chart"
+          }
+        ],
+        "id": "grid"
+      },
+      "titleKey": "operations-dashboard.routes.operations.title"
+    }
+  ]
+}

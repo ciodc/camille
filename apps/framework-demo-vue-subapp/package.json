@@ -1,0 +1,27 @@
+{
+  "name": "@camille/framework-demo-operations",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/main.ts",
+    "./integrated": "./src/microapp.ts"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4177",
+    "serve:camille": "vite --host 127.0.0.1",
+    "build": "vue-tsc -b && vite build",
+    "typecheck": "vue-tsc -b --pretty false"
+  },
+  "dependencies": {
+    "@camille/bridge-core": "workspace:*",
+    "@camille/dev-tools": "workspace:*",
+    "vue": "^3.5.39"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.8",
+    "typescript": "^5.9.3",
+    "vite": "^8.1.4",
+    "vue-tsc": "^3.3.7"
+  }
+}

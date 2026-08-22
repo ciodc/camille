@@ -1,0 +1,81 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "react", "oxc"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn",
+    "perf": "warn"
+  },
+  "env": {
+    "browser": true,
+    "es2024": true,
+    "node": true
+  },
+  "ignorePatterns": [
+    "**/dist/**",
+    "**/node_modules/**",
+    "coverage/**",
+    "playwright-report/**",
+    "test-results/**",
+    ".worktrees/**",
+    "packages/schema-core/src/generated/**"
+  ],
+  "rules": {
+    "eqeqeq": ["error", "smart"],
+    "no-eval": "error",
+    "no-implied-eval": "error",
+    "typescript/no-explicit-any": "error",
+    "no-restricted-globals": [
+      "error",
+      {
+        "name": "localStorage",
+        "message": "Use the storage capability instead of a browser global."
+      },
+      {
+        "name": "sessionStorage",
+        "message": "Use the storage capability instead of a browser global."
+      }
+    ],
+    "react/react-in-jsx-scope": "off",
+    "no-underscore-dangle": "off",
+    "react/no-unstable-nested-components": "off",
+    "unicorn/no-thenable": "off",
+    "unicorn/no-useless-fallback-in-spread": "warn",
+    "unicorn/no-useless-spread": "warn",
+    "unicorn/no-array-sort": "warn",
+    "eslint/preserve-caught-error": "warn",
+    "eslint/no-await-in-loop": "off",
+    "react/no-array-index-key": "warn",
+    "react/no-object-type-as-default-prop": "warn"
+  },
+  "overrides": [
+    {
+      "files": ["**/*.test.ts", "**/*.test.tsx", "e2e/**/*.ts"],
+      "rules": {
+        "typescript/no-explicit-any": "off"
+      }
+    },
+    {
+      "files": ["packages/schema-core/src/microapp-schema.ts"],
+      "rules": {
+        "unicorn/no-thenable": "off"
+      }
+    },
+    {
+      "files": [
+        "apps/master/**",
+        "packages/shadow-host/**",
+        "packages/sandbox-runtime/**",
+        "packages/platform-services/**",
+        "packages/module-loader/**",
+        "packages/dev-tools/**",
+        "packages/host-config/**",
+        "packages/microapp-router/**",
+        "packages/runtime/**"
+      ],
+      "rules": {
+        "no-restricted-globals": "off"
+      }
+    }
+  ]
+}

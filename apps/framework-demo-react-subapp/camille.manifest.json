@@ -1,0 +1,39 @@
+{
+  "manifestVersion": "1.0.0",
+  "id": "framework-demo-users",
+  "version": "1.0.0",
+  "runtimeRange": ">=1.0.0 <2.0.0",
+  "framework": "react",
+  "entry": "index.html",
+  "entryType": "html",
+  "federation": {
+    "remoteName": "frameworkDemoUsers",
+    "remoteEntry": "remoteEntry.js",
+    "exposedModule": "./microapp",
+    "remoteType": "module"
+  },
+  "routes": [{ "path": "/demo/users", "title": "Users" }],
+  "capabilities": [
+    { "name": "navigation", "version": "1.0" },
+    { "name": "events.publish", "version": "1.0" },
+    { "name": "state.read", "version": "1.0" },
+    { "name": "state.write", "version": "1.0" },
+    { "name": "notification", "version": "1.0" },
+    { "name": "telemetry.emit", "version": "1.0" },
+    { "name": "route.read", "version": "1.0" },
+    { "name": "route.write", "version": "1.0" }
+  ],
+  "events": {
+    "publish": [
+      {
+        "topic": "demo.user.selected",
+        "version": "1.0",
+        "payloadSchema": { "type": "object", "required": ["userId"], "properties": { "userId": { "type": "string" } } }
+      }
+    ]
+  },
+  "state": { "read": ["demo"], "write": ["demo"] },
+  "routing": { "mode": "host" },
+  "isolation": { "mode": "shadow-dom" },
+  "cachePolicy": "retain-runtime"
+}
